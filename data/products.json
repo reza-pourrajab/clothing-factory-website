@@ -1,0 +1,30 @@
+[
+	{
+		"id": 1,
+		"name": "کاپشن مردانه صنعتی",
+		"price": "850,000",
+		"category": "clothing",
+		"image": "./assets/images/product1.jpg"
+	},
+	{
+		"id": 2,
+		"name": "لباس کار مهندسی",
+		"price": "620,000",
+		"category": "workwear",
+		"image": "./assets/images/product2.jpg"
+	},
+	{
+		"id": 3,
+		"name": "پارچه بی‌بافت",
+		"price": "تماس بگیرید",
+		"category": "fabric",
+		"image": "./assets/images/product3.jpg"
+	},
+	{
+		"id": 4,
+		"name": "فیلتر صنعتی",
+		"price": "تماس بگیرید",
+		"category": "industrial",
+		"image": "./assets/images/product4.jpg"
+	}
+]
