@@ -2,7 +2,26 @@
 import { fetchProducts } from "../services/productService.js";
 import { createProductCard } from "../components/productCard.js";
 
-const container = document.getElementById("featured-products");
+const container = document.getElementById("featured-products"); // js/pages/home.js
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+
+window.addEventListener("scroll", () => {
+	let current = "";
+	sections.forEach((section) => {
+		const sectionTop = section.offsetTop - 70; // offset برای هدر
+		if (pageYOffset >= sectionTop) {
+			current = section.getAttribute("id");
+		}
+	});
+
+	navLinks.forEach((link) => {
+		link.classList.remove("active");
+		if (link.getAttribute("href") === "#" + current) {
+			link.classList.add("active");
+		}
+	});
+});
 
 async function loadFeaturedProducts() {
 	try {

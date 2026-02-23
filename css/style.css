@@ -1,6 +1,6 @@
 :root {
 	--primary: #1e3a5f;
-	--secondary: #b44f3f;
+	--secondary: #ff7f50;
 	--bg-section: #f2eae1;
 	--text-dark: #2d2d2d;
 	--text-light: #f5f0e9;
@@ -8,7 +8,8 @@
 	--success-btn: #4a7c7a;
 	--hover-primary: #162c47;
 	--hover-secondary: #943d30;
-	--accent-hover: #2f4f33;
+	--accent-hover: #66bb6a;
+	--white: #fff;
 }
 @font-face {
 	font-family: "Vazirmatn";
@@ -42,36 +43,67 @@
 body {
 	font-family: "Vazirmatn", "Inter", sans-serif;
 	color: var(--text-dark);
+	background: var(--white);
 }
-.section-pattern {
-	background-color: #f8fafc;
-	background-image:
-		linear-gradient(#e2e8f0 1px, transparent 1px),
-		linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
-	background-size: 40px 40px;
+
+/* ===== Helper Class ===== */
+
+/* ===== General Style ===== */
+.header {
+	background: rgba(30, 58, 95, 1);
+	backdrop-filter: blur(3px);
 }
-.section-pattern-1 {
-	background-color: #f8fafc;
-	background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-	background-size: 20px 20px;
+
+.footer {
+	background: var(--primary);
 }
-/* .feature {
-	background: var(--bg-section);
-} */
+
+/* ===== Header Style ===== */
+.navbar-brand__img {
+	width: 2rem;
+	height: 2rem;
+}
+.nav-link {
+	transition: all 0.3s;
+	border-radius: 4px;
+}
+.nav-link::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 0; /* ابتدا صفر */
+	height: 2px;
+	background-color: #f0c674;
+	border-radius: 2px;
+	transition: width 0.3s;
+}
+.nav-link:hover {
+	background-color: var(--accent-hover);
+	transform: translateY(-2px);
+}
+
+.active {
+	background-color: transparent;
+	font-weight: 700;
+}
+.nav-link.active::after {
+	width: 100%;
+}
+.navbar-cta {
+	transition: all 0.3s;
+	background: var(--secondary);
+	box-shadow: 0 5px 10px 0 rgba(255, 127, 80, 0.3);
+}
+.navbar-cta:hover {
+	background: var(--hover-secondary);
+}
+/* ===== Hero Style ===== */
 .hero {
 	min-height: 70vh;
-	background:
+	/* background:
 		linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)),
-		url("../assets/images/hero.jpg");
+		url("../assets/images/hero.jpg"); */
 	background-size: cover;
 	background-position: center;
-}
-
-.btn-warning {
-	background-color: #f97316;
-	border: none;
-}
-
-.btn-warning:hover {
-	background-color: #ea580c;
 }
