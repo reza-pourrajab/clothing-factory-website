@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>بنکداری صنعتی</title>
+
+		<!-- Bootstrap CSS -->
+		<link href="./css/bootstrap.rtl.min.css" rel="stylesheet" />
+		<link
+			rel="stylesheet"
+			href="./assets/icons/bootstrap-icons/font/bootstrap-icons.min.css"
+		/>
+
+		<!-- Custom CSS -->
+		<link rel="stylesheet" href="./css/style.css" />
+	</head>
+	<body>
+		<!-- ===== Header ===== -->
+		<header class="header sticky-top py-1 shadow-lg">
+			<div class="container">
+				<nav
+					class="navbar navbar-expand-lg d-flex align-items-center justify-content-between"
+				>
+					<div
+						class="navbar-content d-flex align-items-center justify-content-between justify-content-lg-start gap-4 w-100"
+					>
+						<a
+							class="navbar-brand bg-transparent d-flex align-items-center gap-2 py-2"
+							href="./index.html"
+						>
+							<img
+								class="navbar-brand__img rounded-circle"
+								src="./assets/image/favicon.png"
+								alt="Bootstrap"
+							/>
+							<span class="navbar-brand__text text-white fs-6"
+								>تولیدی حسین زاده</span
+							>
+						</a>
+						<button
+							class="navbar-toggler border-0 p-1 border border-1 border-white"
+							type="button"
+							data-bs-toggle="offcanvas"
+							data-bs-target="#offcanvasNavbar"
+							aria-controls="offcanvasNavbar"
+							aria-label="Toggle navigation"
+						>
+							<i
+								class="bi bi-list d-flex align-items-center justify-content-center text-white fs-3"
+							></i>
+						</button>
+						<div
+							class="offcanvas offcanvas-start mobile-menu"
+							tabindex="-1"
+							id="offcanvasNavbar"
+							aria-labelledby="offcanvasNavbarLabel"
+						>
+							<div class="offcanvas-header border-bottom">
+								<h5
+									class="offcanvas-title text-white"
+									id="offcanvasNavbarLabel"
+								>
+									منو
+								</h5>
+								<button
+									type="button"
+									class="btn-close text-white"
+									data-bs-dismiss="offcanvas"
+									aria-label="Close"
+								></button>
+							</div>
+							<div
+								class="offcanvas-body d-flex flex-column flex-lg-row justify-content-start gap-5"
+							>
+								<ul
+									class="navbar-nav align-items-lg-center flex-lg-grow-1 pe-3 column-gap-2"
+								>
+									<li class="nav-item">
+										<a
+											class="nav-link position-relative py-1 px-3 text-white"
+											href="index.html"
+											>خانه</a
+										>
+									</li>
+									<li class="nav-item">
+										<a
+											class="nav-link position-relative py-1 px-3 text-white"
+											href="index.html#categories"
+											>دسته بندی محصولات</a
+										>
+									</li>
+									<li class="nav-item">
+										<a
+											class="nav-link position-relative py-1 px-3 text-white"
+											href="index.html#feature"
+											>محصولات</a
+										>
+									</li>
+									<li class="nav-item">
+										<a
+											class="nav-link position-relative py-1 px-3 text-white"
+											href="index.html#about"
+											>درباره ما</a
+										>
+									</li>
+								</ul>
+								<div
+									class="offcanvas-cta d-flex align-items-center justify-content-end"
+								>
+									<button
+										class="navbar-cta btn btn-sm px-3 text-white fw-semibold rounded-3"
+									>
+										تماس با ما
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</nav>
+			</div>
+		</header>
+
+		<!-- ===== main ===== -->
+		<main class="main-product">
+			<!-- ===== hero ===== -->
+
+			<section class="products-hero pt-3 pb-2 border-bottom">
+				<div class="container">
+					<h1 class="products-title m-0 fw-semibold heading-font-size">
+						محصولات
+					</h1>
+					<p class="products-desc m-0 mt-1 text-muted text-font-size">
+						مشاهده و دسته‌بندی کامل محصولات تولیدی
+					</p>
+				</div>
+			</section>
+
+			<section class="products-wrapper py-4 position-relative">
+				<div class="container">
+					<!-- Tabs -->
+					<div class="tab-header d-flex flex-column gap-2">
+						<ul
+							class="nav nav-tabs products-tabs gap-3 text-font-size"
+							id="productsTabs"
+							role="tablist"
+						>
+							<li class="nav-item" role="presentation">
+								<button
+									class="nav-link active"
+									id="tab-all"
+									data-bs-toggle="tab"
+									data-bs-target="#content-all"
+									type="button"
+								>
+									همه محصولات
+								</button>
+							</li>
+
+							<li class="nav-item" role="presentation">
+								<button
+									class="nav-link"
+									id="tab-fiber"
+									data-bs-toggle="tab"
+									data-bs-target="#content-fiber"
+									type="button"
+								>
+									پارافایبر
+								</button>
+							</li>
+
+							<li class="nav-item" role="presentation">
+								<button
+									class="nav-link"
+									id="tab-fabric"
+									data-bs-toggle="tab"
+									data-bs-target="#content-fabric"
+									type="button"
+								>
+									پارچه
+								</button>
+							</li>
+
+							<li class="nav-item" role="presentation">
+								<button
+									class="nav-link"
+									id="tab-wool"
+									data-bs-toggle="tab"
+									data-bs-target="#content-wool"
+									type="button"
+								>
+									پشم شیشه
+								</button>
+							</li>
+						</ul>
+
+						<!-- بخش فیلتر -->
+						<div class="filter-bar mt-3 mb-3">
+							<input
+								type="text"
+								id="searchInput"
+								class="form-control"
+								placeholder="جستجو بر اساس نام محصول..."
+							/>
+						</div>
+					</div>
+
+					<!-- Tab Content -->
+					<div class="tab-content products-tab-content">
+						<!-- تمام محصولات -->
+						<div
+							class="tab-pane fade show active"
+							id="content-all"
+							role="tabpanel"
+						>
+							<div class="products-scroll-area">
+								<div class="row g-3" id="allProductsContainer"></div>
+							</div>
+						</div>
+
+						<!-- پارافایبر -->
+						<div class="tab-pane fade" id="content-fiber" role="tabpanel">
+							<div class="products-scroll-area">
+								<div class="row g-3" id="fiberProductsContainer"></div>
+							</div>
+						</div>
+
+						<!-- پارچه -->
+						<div class="tab-pane fade" id="content-fabric" role="tabpanel">
+							<div class="products-scroll-area">
+								<div class="row g-3" id="fabricProductsContainer"></div>
+							</div>
+						</div>
+
+						<!-- پشم شیشه -->
+						<div class="tab-pane fade" id="content-wool" role="tabpanel">
+							<div class="products-scroll-area">
+								<div class="row g-3" id="woolProductsContainer"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<!-- ===== Footer ===== -->
+		<footer class="footer pt-5 pb-2">
+			<div class="footer-wrapper row g-4 w-100 mx-auto">
+				<!-- لوگو و توضیح کوتاه -->
+				<div class="col-12 col-sm-6 col-md-4">
+					<a
+						href="#"
+						class="footer-brand-wrapper d-flex align-items-center gap-2 text-decoration-none"
+					>
+						<img
+							src="./assets/image/favicon.png"
+							alt="Logo"
+							class="footer-brand-logo rounded-circle object-fit-cover"
+						/>
+						<h5
+							class="footer-brand-title m-0 fw-bold text-white heading-font-size"
+						>
+							تولیدی برادران حسین زاده
+						</h5>
+					</a>
+
+					<p class="footer-brand-desc m-0 mt-2 text-font-size text-white">
+						تأمین و فروش تجهیزات صنعتی با بهترین کیفیت و قیمت رقابتی
+					</p>
+				</div>
+
+				<!-- لینک‌های سریع -->
+				<div class="col-12 col-sm-6 col-md-2">
+					<div class="footer-quick-links">
+						<h6 class="footer-heading fw-bold">دسترسی سریع</h6>
+						<ul
+							class="quick-links-menu list-unstyled d-flex flex-column gap-3 mt-3"
+						>
+							<li class="quick-links-item">
+								<a
+									class="quick-links-link text-decoration-none text-white text-font-size position-relative d-inline-block ps-3"
+									href="#categories"
+									>دسته‌بندی‌ها</a
+								>
+							</li>
+							<li class="quick-links-item">
+								<a
+									class="quick-links-link text-decoration-none text-white text-font-size position-relative d-inline-block ps-3"
+									href="#featured-products"
+									>محصولات</a
+								>
+							</li>
+							<li class="quick-links-item">
+								<a
+									class="quick-links-link text-decoration-none text-white text-font-size position-relative d-inline-block ps-3"
+									href="#about-us"
+									>درباره ما</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<!-- اطلاعات تماس -->
+				<div class="col-12 col-sm-6 col-md-4">
+					<div class="footer-contact">
+						<h6 class="footer-heading fw-bold">ارتباط با ما</h6>
+						<ul
+							class="footer-contact-menu list-unstyled d-flex flex-column gap-3 mt-3"
+						>
+							<li class="footer-contact-item d-flex align-items-center gap-3">
+								<i
+									class="footer-contact-icon bi bi-geo-alt-fill d-flex align-items-center justify-content-center"
+								></i>
+								<span class="footer-contact-address text-font-size text-white"
+									>خراسان رضوی، مشهد، خیابان علیمردانی ۷</span
+								>
+							</li>
+							<li class="footer-contact-item d-flex align-items-center gap-3">
+								<i
+									class="footer-contact-icon bi bi-telephone-fill d-flex align-items-center justify-content-center"
+								></i>
+								<a
+									href="tel:05132711963"
+									class="footer-content-link text-decoration-none text-white text-font-size"
+									>051-32711963</a
+								>
+							</li>
+							<li class="footer-contact-item d-flex align-items-center gap-3">
+								<i
+									class="footer-contact-icon bi bi-phone-fill d-flex align-items-center justify-content-center"
+								></i
+								><a
+									href="tel:09150028628"
+									class="footer-content-link text-decoration-none text-white text-font-size"
+									>09150028628</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-12 col-sm-6 col-md-2">
+					<h6 class="footer-heading fw-bold">شبکه های اجتماعی</h6>
+					<div class="footer-social mt-3 d-flex align-items-center gap-3">
+						<a
+							href="https://rubika.ir/bhgroup"
+							class="social-icon-wrapper text-decoration-none"
+						>
+							<img
+								src="./assets//icons/rubika.png"
+								alt="rubika"
+								class="social-icon"
+							/>
+						</a>
+						<a
+							href="https://web.eitaa.com/#@BHGroup"
+							class="social-icon text-decoration-none"
+						>
+							<img
+								src="./assets/icons/eitaa.png"
+								alt="eitaa"
+								class="social-icon"
+							/>
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<hr class="footer-divider border" />
+			<div
+				class="d-flex flex-column flex-md-row align-items-center justify-content-between text-secondary"
+			>
+				<span class="text-font-size">
+					© 2026 کلیه حقوق برای شرکت تولیدی برادران حسین زاده محفوظ است.</span
+				>
+				<span class="text-font-size">🧡 Crafted pixel by pixel — Reza</span>
+			</div>
+		</footer>
+		<div class="modal fade product-modal" id="productModal" tabindex="-1">
+			<div class="modal-dialog modal-lg modal-dialog-centered mx-auto">
+				<div class="modal-content product-modal-content rounded-4">
+					<div class="modal-header product-modal-header py-2">
+						<h5
+							class="modal-title product-modal-title heading-font-size"
+							id="modalTitle"
+						></h5>
+						<button
+							type="button"
+							class="btn-close product-modal-btn-close"
+							data-bs-dismiss="modal"
+						></button>
+					</div>
+
+					<div class="modal-body product-modal-body p-0">
+						<div class="d-flex gap-2">
+							<img id="modalImage" class="product-modal-img img-fluid" />
+							<div class="product-modal-details d-flex flex-column pt-3">
+								<div class="thickness d-flex align-items-center gap-2">
+									<span class="text-font-size"> ضخامت :</span>
+									<span class="text-font-size">0.1m</span>
+								</div>
+								<div class="heating d-flex align-items-center gap-2">
+									<span class="text-font-size"> گرماژ :</span>
+									<span class="text-font-size">xxx</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="product-modal-content p-2">
+							<p
+								id="modalDescription"
+								class="product-modal-desc text-font-size m-0"
+							></p>
+
+							<div id="modalExtra"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bootstrap JS -->
+		<script src="./js/bootstrap/bootstrap.bundle.min.js"></script>
+
+		<!-- Main JS -->
+		<script type="module" src="./js/pages/productsPage.js"></script>
+	</body>
+</html>
