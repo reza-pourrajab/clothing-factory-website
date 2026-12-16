@@ -465,3 +465,95 @@ body {
 		flex: 0 0 25%;
 	}
 }
+
+/* فید نرم موقع تعویض نتایج فیلتر/سرچ، به‌جای پرش ناگهانی ارتفاع */
+.row.g-3 {
+	min-height: 0;
+	transition: opacity 0.55s ease;
+}
+.row.g-3:not(.products-grid--visible) {
+	opacity: 0.35;
+}
+.row.g-3.products-grid--visible {
+	opacity: 1;
+}
+
+/* حالت خالی (عدم وجود نتیجه) */
+.products-empty-state {
+	min-height: 220px;
+	animation: products-empty-fade-in 0.55s ease;
+}
+
+.products-empty-state__icon {
+	font-size: 2.75rem;
+	color: var(--bs-secondary-color, #adb5bd);
+	opacity: 0.7;
+}
+
+.products-empty-state__text {
+	font-size: 0.95rem;
+}
+
+@keyframes products-empty-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+/* ===== Product Detail Sheet (Bottom Sheet در موبایل / Modal در دسکتاپ) ===== */
+
+.product-detail-sheet {
+	/* بوت‌استرپ به‌صورت پیش‌فرض به .offcanvas-bottom ارتفاع 30vh می‌دهد؛
+	   اینجا override می‌کنیم تا ارتفاع بر اساس محتوا باشد، نه یک عدد ثابت کوچک */
+	height: auto !important;
+	max-height: 85vh;
+	width: 100%;
+	border-top-left-radius: 1.25rem;
+	border-top-right-radius: 1.25rem;
+}
+
+.product-detail-sheet__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	overflow-y: auto;
+}
+
+.product-detail-sheet__image {
+	width: 100%;
+	max-height: 220px;
+	object-fit: cover;
+}
+
+.product-detail-sheet__field-label {
+	min-width: fit-content;
+}
+
+/* از breakpoint md به بالا (دسکتاپ و تبلت)، Offcanvas شکل یک مودال وسط‌چین می‌گیرد */
+@media (min-width: 768px) {
+	.product-detail-sheet {
+		top: 50% !important;
+		bottom: auto !important;
+		left: 50% !important;
+		right: auto !important;
+		transform: translate(-50%, -50%) !important;
+		height: auto !important;
+		max-height: 80vh;
+		width: 500px !important;
+		max-width: 90vw;
+		border-radius: 1.25rem;
+	}
+
+	.product-detail-sheet.showing,
+	.product-detail-sheet.show {
+		transform: translate(-50%, -50%) !important;
+	}
+
+	.product-detail-sheet__image {
+		max-height: 280px;
+	}
+}

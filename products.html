@@ -160,36 +160,36 @@
 							<li class="nav-item" role="presentation">
 								<button
 									class="nav-link"
-									id="tab-fiber"
+									id="tab-laico"
 									data-bs-toggle="tab"
-									data-bs-target="#content-fiber"
+									data-bs-target="#content-laico"
 									type="button"
 								>
-									پارافایبر
+									لایکو (پشم شیشه)
 								</button>
 							</li>
 
 							<li class="nav-item" role="presentation">
 								<button
 									class="nav-link"
-									id="tab-fabric"
+									id="tab-industrial-sewing"
 									data-bs-toggle="tab"
-									data-bs-target="#content-fabric"
+									data-bs-target="#content-industrial-sewing"
 									type="button"
 								>
-									پارچه
+									دوخت صنعتی پارچه
 								</button>
 							</li>
 
 							<li class="nav-item" role="presentation">
 								<button
 									class="nav-link"
-									id="tab-wool"
+									id="tab-winter-wear"
 									data-bs-toggle="tab"
-									data-bs-target="#content-wool"
+									data-bs-target="#content-winter-wear"
 									type="button"
 								>
-									پشم شیشه
+									پوشاک زمستانه
 								</button>
 							</li>
 						</ul>
@@ -202,6 +202,48 @@
 								class="form-control"
 								placeholder="جستجو بر اساس نام محصول..."
 							/>
+						</div>
+					</div>
+
+					<!-- Tab Content -->
+					<div class="tab-content products-tab-content">
+						<!-- تمام محصولات -->
+						<div
+							class="tab-pane fade show active"
+							id="content-all"
+							role="tabpanel"
+						>
+							<div class="products-scroll-area">
+								<div class="row g-3" id="allProductsContainer"></div>
+							</div>
+						</div>
+
+						<!-- لایکو (پشم شیشه) -->
+						<div class="tab-pane fade" id="content-laico" role="tabpanel">
+							<div class="products-scroll-area">
+								<div class="row g-3" id="laicoProductsContainer"></div>
+							</div>
+						</div>
+
+						<!-- دوخت صنعتی پارچه -->
+						<div
+							class="tab-pane fade"
+							id="content-industrial-sewing"
+							role="tabpanel"
+						>
+							<div class="products-scroll-area">
+								<div
+									class="row g-3"
+									id="industrialSewingProductsContainer"
+								></div>
+							</div>
+						</div>
+
+						<!-- پوشاک زمستانه -->
+						<div class="tab-pane fade" id="content-winter-wear" role="tabpanel">
+							<div class="products-scroll-area">
+								<div class="row g-3" id="winterWearProductsContainer"></div>
+							</div>
 						</div>
 					</div>
 
@@ -375,46 +417,35 @@
 				<span class="text-font-size">🧡 Crafted pixel by pixel — Reza</span>
 			</div>
 		</footer>
-		<div class="modal fade product-modal" id="productModal" tabindex="-1">
-			<div class="modal-dialog modal-lg modal-dialog-centered mx-auto">
-				<div class="modal-content product-modal-content rounded-4">
-					<div class="modal-header product-modal-header py-2">
-						<h5
-							class="modal-title product-modal-title heading-font-size"
-							id="modalTitle"
-						></h5>
-						<button
-							type="button"
-							class="btn-close product-modal-btn-close"
-							data-bs-dismiss="modal"
-						></button>
-					</div>
-
-					<div class="modal-body product-modal-body p-0">
-						<div class="d-flex gap-2">
-							<img id="modalImage" class="product-modal-img img-fluid" />
-							<div class="product-modal-details d-flex flex-column pt-3">
-								<div class="thickness d-flex align-items-center gap-2">
-									<span class="text-font-size"> ضخامت :</span>
-									<span class="text-font-size">0.1m</span>
-								</div>
-								<div class="heating d-flex align-items-center gap-2">
-									<span class="text-font-size"> گرماژ :</span>
-									<span class="text-font-size">xxx</span>
-								</div>
-							</div>
-						</div>
-
-						<div class="product-modal-content p-2">
-							<p
-								id="modalDescription"
-								class="product-modal-desc text-font-size m-0"
-							></p>
-
-							<div id="modalExtra"></div>
-						</div>
-					</div>
-				</div>
+		<!-- جزئیات محصول: پایین صفحه در موبایل، وسط صفحه در دسکتاپ -->
+		<div
+			class="offcanvas offcanvas-bottom product-detail-sheet"
+			tabindex="-1"
+			id="productDetailSheet"
+			aria-labelledby="productDetailSheetLabel"
+		>
+			<div class="offcanvas-header product-detail-sheet__header">
+				<h5
+					class="offcanvas-title product-detail-sheet__title heading-font-size"
+					id="productDetailSheetLabel"
+				></h5>
+				<button
+					type="button"
+					class="btn-close product-detail-sheet__close"
+					data-bs-dismiss="offcanvas"
+					aria-label="Close"
+				></button>
+			</div>
+			<div class="offcanvas-body product-detail-sheet__body">
+				<img
+					id="productDetailImage"
+					class="product-detail-sheet__image img-fluid rounded-3"
+					alt=""
+				/>
+				<ul
+					class="product-detail-sheet__fields list-unstyled d-flex flex-column gap-2 m-0 p-0"
+					id="productDetailFields"
+				></ul>
 			</div>
 		</div>
 
