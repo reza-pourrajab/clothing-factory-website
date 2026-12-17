@@ -5,6 +5,7 @@ import { categories } from "../../data/categories.js";
 import { createCategoryCard } from "../components/categoryCard.js";
 import { toPersianDigits } from "../utils/numbers.js";
 import { setupProductModal } from "../components/productModal.js";
+import { renderSkeletonGrid } from "../components/skeletonCard.js";
 
 const container = document.getElementById("featured-products"); // js/pages/home.js
 const sections = document.querySelectorAll("section[id]");
@@ -52,6 +53,9 @@ function loadCategories() {
 }
 
 async function loadFeaturedProducts() {
+	// اسکلتون تا زمان دریافت دیتا (کانتینر خودش CSS Grid دارد، پس wrapInCol=false)
+	renderSkeletonGrid(container, 4, false);
+
 	try {
 		const products = await fetchProducts();
 

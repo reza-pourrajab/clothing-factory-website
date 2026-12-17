@@ -7,6 +7,7 @@ import {
 } from "../services/productService.js";
 import { createProductCard } from "../components/productCard.js";
 import { setupProductModal } from "../components/productModal.js";
+import { renderSkeletonGrid } from "../components/skeletonCard.js";
 
 const containers = {
 	all: document.getElementById("allProductsContainer"),
@@ -28,9 +29,7 @@ let allProducts = [];
 let activeCategory = "all";
 let modalReady = false;
 
-// حداقل تعداد کاراکتر برای شروع فیلتر زنده (کمتر از این، کل لیست نشون داده می‌شود)
 const MIN_SEARCH_CHARS = 2;
-// تاخیر قبل از اجرای فیلتر بعد از توقف تایپ کاربر (میلی‌ثانیه)
 const SEARCH_DEBOUNCE_MS = 300;
 
 function debounce(fn, delay) {
@@ -60,7 +59,6 @@ function emptyStateMarkup() {
 function renderProducts(container, products) {
 	if (!container) return;
 
-	// فید نرم برای جلوگیری از پرش ناگهانی هنگام تعویض نتایج
 	container.classList.remove("products-grid--visible");
 
 	if (!products.length) {
@@ -77,7 +75,6 @@ function renderProducts(container, products) {
 			.join("");
 	}
 
-	// یک فریم بعد، کلاس نمایش را اضافه می‌کنیم تا transition واقعاً اجرا شود
 	requestAnimationFrame(() => {
 		container.classList.add("products-grid--visible");
 	});
@@ -96,6 +93,12 @@ function renderAllTabs() {
 			containers[categoryKey],
 			getFilteredProducts(allProducts, { category: categoryKey, query }),
 		);
+	});
+}
+
+function showSkeletons() {
+	Object.values(containers).forEach((container) => {
+		renderSkeletonGrid(container, 8, true);
 	});
 }
 
@@ -127,6 +130,8 @@ function setupTabTracking() {
 }
 
 async function loadProducts() {
+	showSkeletons();
+
 	try {
 		allProducts = await fetchProducts();
 		renderAllTabs();
