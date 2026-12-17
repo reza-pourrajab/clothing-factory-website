@@ -1,6 +1,7 @@
 "use strict";
 
 import { getModalFieldsForCategory } from "../services/productService.js";
+import { toPersianDigits } from "../utils/numbers.js";
 
 let currentProducts = [];
 let listenerAttached = false;
@@ -15,7 +16,7 @@ function renderFields(product) {
 			(field) => `
 				<li class="product-detail-sheet__field d-flex align-items-center gap-2">
 					<span class="product-detail-sheet__field-label fw-semibold text-font-size">${field.label} :</span>
-					<span class="product-detail-sheet__field-value text-font-size">${product[field.key]}</span>
+					<span class="product-detail-sheet__field-value text-font-size">${toPersianDigits(product[field.key])}</span>
 				</li>
 			`,
 		)
@@ -29,15 +30,13 @@ function renderFields(product) {
 	if (product.description) {
 		fieldsContainer.innerHTML += `
 			<li class="product-detail-sheet__description text-font-size pt-2 border-top mt-2">
-				${product.description}
+				${toPersianDigits(product.description)}
 			</li>
 		`;
 	}
 }
 
 export function setupProductModal(products) {
-	// فقط آخرین لیست محصولات را نگه می‌داریم؛ اگر این تابع دوباره صدا زده شود
-	// (مثلاً بعد از رفرش دیتا)، به‌جای ثبت یک Listener جدید، همین یکی را به‌روز می‌کنیم
 	currentProducts = products;
 
 	if (listenerAttached) return;

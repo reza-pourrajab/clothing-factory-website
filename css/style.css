@@ -507,8 +507,6 @@ body {
 /* ===== Product Detail Sheet (Bottom Sheet در موبایل / Modal در دسکتاپ) ===== */
 
 .product-detail-sheet {
-	/* بوت‌استرپ به‌صورت پیش‌فرض به .offcanvas-bottom ارتفاع 30vh می‌دهد؛
-	   اینجا override می‌کنیم تا ارتفاع بر اساس محتوا باشد، نه یک عدد ثابت کوچک */
 	height: auto !important;
 	max-height: 85vh;
 	width: 100%;
@@ -556,4 +554,41 @@ body {
 	.product-detail-sheet__image {
 		max-height: 280px;
 	}
+}
+/* ===== Product Card polish (badge, text clamp, focus state) ===== */
+
+/* بَج فیلد کلیدی دسته‌بندی روی کارت */
+.product-badge {
+	display: inline-block;
+	width: fit-content;
+	padding: 0.2rem 0.65rem;
+	background-color: rgba(var(--primary-rgb), 0.08);
+	color: var(--primary);
+	font-weight: 600;
+}
+
+/* جلوگیری از نامتقارن شدن ارتفاع کارت وقتی طول عنوان/توضیح محصولات واقعی متفاوت است */
+.product-title {
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.product-desc {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* حالت فوکوس کیبورد روی دکمه مشاهده جزئیات و خود کارت (دسترس‌پذیری) */
+.product-btn:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+	color: var(--primary) !important;
+}
+
+.product-card:focus-within {
+	box-shadow: 0 0 0 2px var(--primary);
 }

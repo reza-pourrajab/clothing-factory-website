@@ -14,6 +14,7 @@ export const PRODUCT_CATEGORIES = {
 export const CATEGORY_MODAL_FIELDS = {
 	[PRODUCT_CATEGORIES.LAICO]: [
 		{ key: "weight", label: "گرماژ" },
+		{ key: "thickness", label: "ضخامت" },
 		{ key: "width", label: "عرض" },
 		{ key: "usage", label: "موارد مصرف" },
 	],
